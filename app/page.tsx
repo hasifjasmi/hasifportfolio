@@ -1,133 +1,96 @@
-import { create } from "domain";
-import Image from "next/image";
-import Tesseract, { createWorker } from 'tesseract.js';
-import React, {useState} from "react";
+import { ArrowUpRight, Building2, MapPin, Phone, UserRound } from "lucide-react";
 
+const phoneNumber = "01139313123";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <div>
-          
-          <a
-            className=" transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-              style={{
-                transform: `rotate(180deg)`,
-              }}
-            />
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-              style={{
-                transform: `rotate(180deg)`,
-              }}
-            />
-            DEKAT SINI YE AISYAH AZMANNN!!!!
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-              style={{
-                transform: `rotate(180deg)`,
-              }}
-            />
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-              style={{
-                transform: `rotate(180deg)`,
-              }}
-            />
-          </a>
+    <main className="card-page">
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
 
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d63747.460828822586!2d101.7054635!3d3.0365761!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc354620872847%3A0x7e5eb4373d3895eb!2sAyam%20Gepuk%20Pak%20Gembus%20C180%20Balakong!5e0!3m2!1sen!2smy!4v1744598952061!5m2!1sen!2smy"
-            width="600"
-            height="450"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-        <div>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-m h-10 px-4"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Check out more!!
-          </a>
-        </div>
-      </main>
+      <article
+        className="business-card"
+        aria-label="Digital business card for Jasmi Apindi bin Shamsuri"
+      >
+        <div className="card-grid" aria-hidden="true" />
+        <div className="magenta-panel" aria-hidden="true" />
+        <div className="black-corner" aria-hidden="true" />
+        <div className="white-slash slash-one" aria-hidden="true" />
+        <div className="white-slash slash-two" aria-hidden="true" />
 
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+        <header className="brand-block">
+          <div className="brand-mark" aria-hidden="true">
+            <span>PP</span>
+          </div>
+          <div>
+            <p className="brand-name">Perniagaan</p>
+            <p className="brand-name brand-name-strong">Perimbun</p>
+          </div>
+        </header>
+
+        <section className="identity-block">
+          <h1>Jasmi Apindi</h1>
+          <div className="title-line">
+            <span />
+            <p>Manager</p>
+          </div>
+        </section>
+
+        <section className="details-block">
+          <div className="detail-row">
+            <UserRound aria-hidden="true" />
+            <div>
+              <p className="detail-label">Company</p>
+              <p>Perniagaan Perimbun</p>
+            </div>
+          </div>
+
+          <div className="detail-row">
+            <Building2 aria-hidden="true" />
+            <div>
+              <p className="detail-label">Registration No.</p>
+              <p>200303102545 (001426711-T)</p>
+            </div>
+          </div>
+
+          <div className="detail-row address-row">
+            <MapPin aria-hidden="true" />
+            <div>
+              <p className="detail-label">Address</p>
+              <address>
+                10, Jalan Desa Permai 3, Taman Desa Permai,
+                <br className="desktop-break" />
+                Bandar Sungai Long, 43000 Kajang, Selangor
+              </address>
+            </div>
+          </div>
+        </section>
+
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          className="call-button"
+          href={`tel:${phoneNumber}`}
+          aria-label={`Call Jasmi at ${phoneNumber}`}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          <span className="call-icon">
+            <Phone aria-hidden="true" />
+          </span>
+          <span>
+            <small>Call me directly</small>
+            <strong>011 3931 3123</strong>
+          </span>
+          <span className="call-arrow" aria-hidden="true">
+            <ArrowUpRight />
+          </span>
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <p className="registration-stamp">
+          EST. 2003 <span>•</span> KAJANG
+        </p>
+      </article>
+
+      <p className="tap-hint">
+        <Phone aria-hidden="true" /> Tap the number to call
+      </p>
+    </main>
   );
 }
